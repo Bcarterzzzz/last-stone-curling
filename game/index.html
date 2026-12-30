@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>最后一壶 LAST STONE — 冰壶对决</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>最后一壶 <span class="gold">LAST STONE</span></h1>
+  <p>转 播 镜 头 · 教 练 陪 打 · 对 手 老 周 在 对 面 等 你</p>
+</header>
+
+<div class="layout">
+  <div class="rink-wrap"><canvas id="rink" width="560" height="800"></canvas></div>
+
+  <div class="side">
+    <div class="card">
+      <h2>模 式</h2>
+      <div class="modes">
+        <button id="modeAI" class="on">对战 AI</button>
+        <button id="mode2P">本地双人</button>
+        <button id="modePractice">练习</button>
+      </div>
+      <div class="diffs">
+        <button id="coachBtn" class="on">教练模式 开</button>
+        <button id="cameraBtn">镜头：转播</button>
+        <button id="rivalBtn">对手：老周</button>
+      </div>
+      <div class="diffs" id="diffRow">
+        <button data-diff="easy">AI · 入门</button>
+        <button data-diff="normal" class="on">AI · 进阶</button>
+        <button data-diff="hard">AI · 大师</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>比 分 牌</h2>
+      <table class="score" id="scoreTable"></table>
+      <div class="turnline"><span id="turnInfo">—</span><span class="stones-left" id="stonesLeft"></span></div>
+    </div>
+
+    <div class="card"><div id="message">欢迎来到冰面。瞄准圆心，投出你的第一壶。</div>
+      <div id="coachLine" style="margin-top:8px;font-size:13.5px;color:#8a5a00;"></div>
+      <div id="rivalLine" style="margin-top:6px;font-size:13.5px;color:#7a3b2e;"></div>
+    </div>
+
+    <div class="card">
+      <h2>投 壶 控 制</h2>
+      <div class="ctl">
+        <label><span>方向（移动鼠标也可瞄准）</span><b id="angleVal">0.0°</b></label>
+        <input type="range" id="angle" min="-14" max="14" step="0.1" value="0">
+      </div>
+      <div class="ctl">
+        <label><span>力度（按住投壶键蓄力）</span><b id="powerVal">58</b></label>
+        <input type="range" id="power" min="5" max="100" step="1" value="58">
+      </div>
+      <div class="ctl">
+        <label><span>旋转（Curl）</span><b id="spinVal">直行</b></label>
+        <div class="spinrow">
+          <button data-spin="-1">↺ 左旋</button>
+          <button data-spin="0" class="on">直行</button>
+          <button data-spin="1">右旋 ↻</button>
+        </div>
+      </div>
+      <button id="throwBtn">投 壶</button>
+      <button id="sweepBtn">🧹 按 住 扫 冰</button>
+      <div class="stamina"><i id="staminaBar"></i></div>
+    </div>
+
+    <div class="card keys">
+      <kbd>←</kbd><kbd>→</kbd> 方向 · <kbd>↑</kbd><kbd>↓</kbd> 力度 · <kbd>A</kbd>/<kbd>D</kbd> 旋转<br>
+      按住 <kbd>空格</kbd> 蓄力、松开投壶；壶滑行时按住 <kbd>空格</kbd> 扫冰（减摩擦、压旋转，耗体力）。
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <h2 id="ovTitle">比赛结束</h2>
+    <div class="big" id="ovScore">0 : 0</div>
+    <p id="ovText"></p>
+    <button id="ovBtn">再来一局</button>
+  </div>
+</div>
+
+<footer>最后一壶 LAST STONE · 离线运行 · 后手（Hammer）是每一局的王牌</footer>
+
+<script src="js/core.js"></script>
+<script src="js/match.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/input.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
